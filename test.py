@@ -4,5 +4,4 @@ a = input("¿Quieres volver atras?")
 
 if a=="s":
     cantidad = int(input("Veces para atras"))
-
     
