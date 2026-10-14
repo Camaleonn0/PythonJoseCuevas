@@ -55,11 +55,18 @@ while continuar:
 			numero1 = input("Introduce el primer numero")
 			numero2 = input("Introduce el segundo numero")
 			resultado += '('+numero1+operador+numero2+')'
-			try:
-				numero1 = int(numero1)
-				numero2 = int(numero2)
-			except ValueError:
-				print("No has introducido un número entero(Error de conversión):")
+			valido = False
+			while(valido!=True):
+				try:
+					numero1 = int(numero1)
+					numero2 = int(numero2)
+				except ValueError:
+					print("No has introducido un número entero(Error de conversión):")
+					numero1 = input("Introduce el primer numero")
+					numero2 = input("Introduce el segundo numero")
+				else:
+					valido = True
+			
 			calc = comprobar(nummenu)
 			
 			print(resultado + ' =', calc)
@@ -68,14 +75,19 @@ while continuar:
 				continuar = False
 			inicialized = True
 		else:
-			numero1 = ""
 			numero1 = input("Introduce un numero")
-			
-			while numero1=="":
-				print("No puedes poner vacío")
-				numero1 = input("Introduce un numero")
-			
-			resultado = '(' +resultado+ ' '+operador+ ' '+ numero1 + ')'
+
+			valido = False
+			while valido!=True:
+				try:
+					numero1 = int(numero1)
+				except ValueError:
+					print("No puedes poner vacío")
+					numero1 = input("Introduce un numero")
+				else:
+					valido = True
+					numero1 = str(numero1); #Aqui esta el error
+					resultado = '(' +resultado+ ' '+operador+ ' '+ numero1 + ')'
 			print(resultado)
 			# Primero obtener el resultado numerico
 			numero1 = int(numero1)
