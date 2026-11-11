@@ -46,6 +46,8 @@ def comprobarop(a):
 resultado = ''
 continuar = True
 inicialized = False
+comandos = []
+comandosInt = []
 
 while continuar:
 	nummenu = menu()
@@ -66,14 +68,16 @@ while continuar:
 					numero2 = input("Introduce el segundo numero")
 				else:
 					valido = True
+					calc = comprobar(nummenu)
+								
+					print(resultado + ' =', calc)
+					comandos.append(resultado)
+					comandosInt.append(calc)
+					repeat = input("¿Quiere continuar calculando?(s/n)")
+					if repeat=="n":
+						continuar = False
+						inicialized = True
 			
-			calc = comprobar(nummenu)
-			
-			print(resultado + ' =', calc)
-			repeat = input("¿Quiere continuar calculando?(s/n)")
-			if repeat=="n":
-				continuar = False
-			inicialized = True
 		else:
 			numero1 = input("Introduce un numero")
 
@@ -88,16 +92,18 @@ while continuar:
 					valido = True
 					numero1 = str(numero1); #Aqui esta el error
 					resultado = '(' +resultado+ ' '+operador+ ' '+ numero1 + ')'
-			print(resultado)
-			# Primero obtener el resultado numerico
-			numero1 = int(numero1)
-			numero2 = calc
-			calc = comprobar(nummenu)
-			#
-			repeat = input("¿Quiere continuar calculando?(s/n)")
-			if repeat=="n":
-				continuar = False
-				print(resultado + ' = ', calc)
+					print(resultado)
+					# Primero obtener el resultado numerico
+					numero1 = int(numero1)
+					numero2 = calc
+					calc = comprobar(nummenu)
+					#
+					comandos.append(resultado)
+					comandosInt.append(calc)
+					repeat = input("¿Quiere continuar calculando?(s/n)")
+					if repeat=="n":
+						continuar = False
+						print(resultado + ' = ', calc)
 					
 	else:
 		print("No puedes introducir vacío")

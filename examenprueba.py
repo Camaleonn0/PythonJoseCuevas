@@ -1,8 +1,9 @@
+
 nota = input("Pon una nota")
 notas = []
 while nota!="fin":
     try:
-        nota = Decimal(nota);
+        nota = int(nota);
     except ValueError:
         print("Tienes que introducir un numero")
     else:
